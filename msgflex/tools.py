@@ -11,7 +11,7 @@ from pathlib import Path
 TOOLS = {
     "msgfplus_jar": "MSGFPlus.jar",
     "thermorawfileparser": "ThermoRawFileParser/ThermoRawFileParser.exe",
-    "mzidmerger": "MzidMerger/net8.0/MzidMerger.exe",
+    "mzidmerger": "MzidMerger/net48/MzidMerger.exe",
     "phrp": "PHRP/PeptideHitResultsProcRunner.exe",
     "masic": "MASIC/MASIC_Console.exe",
     "masic_params":"MASICParameters.xml",
