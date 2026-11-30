@@ -94,6 +94,23 @@ The installer will:
 > pip install "msgflex[gui]"
 > ```
 
+### HPC / cluster installation
+
+On HPC clusters, CUDA is typically loaded as a module rather than installed system-wide.  
+Conda's solver looks for a virtual package called `__cuda` at solve time — if the CUDA module is not loaded beforehand, the solver cannot find it and will fail with:
+
+```
+nothing provides __cuda needed by xgboost-*-cuda*
+```
+
+**Fix:** load the CUDA module and set the override variable before creating the environment:
+
+```bash
+module load cuda/12.0            # adjust version to match your cluster
+CONDA_OVERRIDE_CUDA=12.0 conda env create -f environment.yml
+conda activate msgflex
+```
+
 ### Option B — Desktop installer *(double-click, Linux desktop only)*
 
 For users who prefer a graphical double-click experience, run the desktop
