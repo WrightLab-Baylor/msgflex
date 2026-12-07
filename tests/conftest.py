@@ -109,8 +109,8 @@ def mock_tools_dir(tmp_path, monkeypatch) -> Path:
     (tools / "ThermoRawFileParser" / "ThermoRawFileParser.exe").touch()
 
     (tools / "MzidMerger").mkdir()
-    (tools / "MzidMerger" / "net8.0").mkdir()
-    (tools / "MzidMerger" / "net8.0" / "MzidMerger.exe").touch()
+    (tools / "MzidMerger" / "net48").mkdir()
+    (tools / "MzidMerger" / "net48" / "MzidMerger.exe").touch()
 
     monkeypatch.setenv("MSGFLEX_TOOLS_DIR", str(tools))
     return tools
