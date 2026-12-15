@@ -345,9 +345,8 @@ environment variable overrides and temporary paths.
 
 If you use MSGFLEX in published work, please cite:
 
-> MSGFLEX Team. *MSGFLEX: An optimized end-to-end pipeline for metaproteomics,
-> analysis built on MS-GF+ with dedicated rescoring model, XPECTRA.*
-> (manuscript in preparation)
+> Tulasi Rao Relangi., Harrison A. Hall., and Aaron T. Wright. 2026 *MSGFLEX: An optimized end-to-end pipeline for proteomics and metaproteomics analysis built on MS-GF+ with a dedicated rescoring model, XPECTRA.*
+> bioRxiv 2026.11.19.767922; doi: https://doi.org/10.64898/2026.11.19.767922 
 
 MSGFLEX builds on and should also cite:
 
