@@ -1,4 +1,4 @@
-#!/usr/bin/en python3
+#!/usr/bin/env python3
 
 import sys
 from pathlib import Path
@@ -7,6 +7,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from pyteomics import mzml
+from msgflex.core import offline_psims_cv
 
 def generate_tic_plot(input_mzml, output_png, *, max_minutes: float=999.0, dpi=300):
     """
@@ -21,27 +22,31 @@ def generate_tic_plot(input_mzml, output_png, *, max_minutes: float=999.0, dpi=3
     retention_times = []
     intensities = []
 
-    # Streaming read (IMPORTANT for large files)
-    with mzml.MzML(str(input_mzml)) as reader:
+    n_decoded = 0
+    with mzml.MzML(str(input_mzml), use_index=False, decode_binary=False,
+               cv=offline_psims_cv()) as reader:
         for spectrum in reader:
-            # Only MS1 spectra
             if spectrum.get("ms level") != 1:
                 continue
 
-            rt = spectrum["scanList"]["scan"][0]["scan start time"]
-
-            # Convert to minutes if needed
-            if spectrum["scanList"]["scan"][0].get("unitName") == "second":
+            scan = spectrum["scanList"]["scan"][0]
+            rt = float(scan["scan start time"])
+            unit = getattr(scan["scan start time"], "unit_info", None) or scan.get("unitName")
+            if unit == "second":
                 rt = rt / 60.0
 
-            intensity_array = spectrum.get("intensity array")
-            if intensity_array is None:
-                continue
-
-            tic = float(np.sum(intensity_array))
+            tic = spectrum.get("total ion current")
+            if tic is None:
+                arr = spectrum.get("intensity array")
+                if arr is None:
+                    continue
+                if hasattr(arr, "decode"):
+                    arr = arr.decode()
+                tic = np.sum(arr)
+                n_decoded += 1
 
             retention_times.append(rt)
-            intensities.append(tic)
+            intensities.append(float(tic))
 
     if not retention_times:
         raise ValueError(f"No MS1 spectra found in {input_mzml}")
