@@ -22,6 +22,7 @@ except ImportError:
     raise ImportError(
         "pyteomics is required. Install with: pip install pyteomics"
     )
+from msgflex.core import offline_psims_cv
 
 # --- Multiprocessing helper functions ---
 def _worker_init(spectra_dict, extractor_obj):
@@ -310,7 +311,7 @@ class SpectralFeatureExtractor:
         last_ms1: Optional[dict] = None
 
         try:
-            with mzml.read(mzml_file) as reader:
+            with mzml.read(mzml_file, offline_psims_cv()) as reader:
                 for spectrum in reader:
                     raw_id   = spectrum.get("id", "")
                     id_parts = raw_id.split("scan=")
