@@ -158,7 +158,7 @@ REQUIRED_TOOLS = [
 ]
 
 BINNING_TOOLS = [
-    "MzidMerger/net8.0/MzidMerger.exe",
+    "MzidMerger/net48/MzidMerger.exe",
 ]
 
 
