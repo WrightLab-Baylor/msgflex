@@ -90,7 +90,7 @@ else
 fi
 
 # Tools directory
-TOOLS_URL="https://github.com/thulasis/msgflex/releases/latest/download/tools.tar.gz"
+TOOLS_URL="https://github.com/thulasis/msgflex/releases/latest/download/v1.1.0/tools.tar.gz"
 if [[ ! -d "$TOOLS_DIR" ]]; then
     info "Tools directory not found — downloading from GitHub release..."
     TOOLS_ARCHIVE="/tmp/msgflex-tools.tar.gz"
