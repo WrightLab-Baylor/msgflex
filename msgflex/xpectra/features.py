@@ -801,12 +801,11 @@ class SpectralFeatureExtractor:
         if m0 == 0.0:
             return {"isotope_pattern_score": 0.0, "chimeric_indicator": 0.0}
 
-        # Averagine approximation: M+1/M ≈ 0.0011 × peptide_mass
-        peptide_mass = precursor_mz * charge
-        expected_ratio = min(0.0011 * peptide_mass, 0.8)
+        peptide_mass = (precursor_mz - 1.007276) * charge
+        expected_ratio = 0.000542 * peptide_mass
         observed_ratio = m1 / (m0 + 1e-10)
 
-        iso_score = float(np.clip(1.0 - abs(observed_ratio - expected_ratio), 0.0, 1.0))
+        iso_score = float(np.clip(1.0 - abs(observed_ratio - expected_ratio) / expected_ratio, 0.0, 1.0))
 
         # M+2 unexpectedly high relative to M+1
         chimeric = float((m2 / (m1 + 1e-10)) > 1.5)
